@@ -1,8 +1,8 @@
 # dokuwiki.gemspec
 Gem::Specification.new do |s|
   s.name = 'dmarc_report'
-  s.version = '1.1'
-  s.date = '2024-03-07'
+  s.version = '1.2'
+  s.date = '2025-11-28'
   s.summary = 'fetch and parse DMARC reports'
   s.description = 'Fetch DMARC report mails via IMAP and extract and convert the data to CSV.'
   s.authors = ['Dirk Meyer']
