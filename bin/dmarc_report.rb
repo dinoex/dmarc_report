@@ -117,6 +117,12 @@ def run_xml( fullname )
   return if h.nil?
 
   records = h[ :feedback ][ :record ]
+  if records.nil?
+    warn "No record found in #{fullname}"
+    pp 'raw'
+    return
+  end
+
   # pp records
   if records.respond_to?( :key? )
     add_row( h, records )
