@@ -243,7 +243,7 @@ end
 
 # strip filename from unwanted characters
 def clean_filename( filename )
-  filename.gsub( /[^[:print:]]/, '_' ).sub( '/', '_' )
+  filename.gsub( /[^[:print:]]/, '_' ).gsub( '/', '_' )
 end
 
 # execute ruleset on given mail
