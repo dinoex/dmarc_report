@@ -34,5 +34,10 @@
   save:
     dir: 'DMARC/in'
     move: 'DMARC/parsed'
+-
+  subject: '集約レポート結果'
+  save:
+    dir: 'DMARC/in'
+    move: 'DMARC/parsed'
 
 # eof
