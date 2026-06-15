@@ -22,6 +22,7 @@ Gem::Specification.new do |s|
   s.executables << 'rename_rfc.rb'
   s.executables << 'dmarc_dump.rb'
   s.executables << 'install-dmarc_report.rb'
+  s.required_ruby_version = '>= 3.0'
   s.add_runtime_dependency 'new_rfc_2047', ['~> 1.0', '>= 1.0.0']
   s.add_runtime_dependency 'nokogiri', ['~> 1.0', '>= 1.15.0']
 end
