@@ -129,6 +129,12 @@ def parse_ripmime_dir
       ungzip( fullname, target )
       File.rename( fullname, saved )
       next
+    when /[.]gz$/
+      # target = "#{XML_DIR}/#{file}".sub( /(_[0-9])*[.]gz$/, '' )
+      target = "#{XML_DIR}/#{file}".sub( /[.]gz$/, '.xml' )
+      ungzip( fullname, target )
+      File.rename( fullname, saved )
+      next
     when /^textfile/
       File.unlink( fullname )
       next

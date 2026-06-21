@@ -1,3 +1,7 @@
+## 1.4 (2026-06-21)
+
+  - support for reports with "gz" extensions only
+
 ## 1.3 (2026-06-15)
 
   - support for reports from ezweb.ne.jp
