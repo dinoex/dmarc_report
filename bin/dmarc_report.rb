@@ -57,9 +57,8 @@ def auth_results_field( record, field, header_from )
   return auth_results_entry( record[ :auth_results ][ field ], header_from ) \
     if record[ :auth_results ][ field ].respond_to?( :key? )
 
-  list = []
-  record[ :auth_results ][ field ].each do |entry|
-    list.push( auth_results_entry( entry, header_from ) )
+  list = record[ :auth_results ][ field ].map do |entry|
+    auth_results_entry( entry, header_from )
   end
   list.join( ' ' )
 end

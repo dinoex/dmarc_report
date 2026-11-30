@@ -111,7 +111,7 @@ puts 'writing run-dmarc.sh'
 
 crontab = `crontab -l`
 unless crontab.include?( 'dmarc' )
-  crontab << \
+  crontab <<
     "# crontab for dmarc_report\n" \
     "#minute\thour\tmday\tmonth\twday\tcommand\n" \
     "#13\t8,12,18\t*\t*\t*\t#{datadir}/run-dmarc.sh\n" \
