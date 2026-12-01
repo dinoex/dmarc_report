@@ -36,9 +36,9 @@ LOCKTIMEOUT = 60 * 60 # 60 min
 # see also: https://github.com/ConradIrwin/rfc2047-ruby/
 # see also: https://github.com/tonytonyjan/rfc_2047/
 module Rfc2047
-  TOKEN = /[\041\043-\047\052\053\055\060-\071\101-\132\134\136\137\141-\176]+/.freeze
-  ENCODED_TEXT = /[\041-\076\100-\176]+/.freeze
-  ENCODED_WORD = /=\?(?<charset>#{TOKEN})\?(?<encoding>[QqBb])\?(?<encoded_text>#{ENCODED_TEXT})\?=/i.freeze
+  TOKEN = /[\041\043-\047\052\053\055\060-\071\101-\132\134\136\137\141-\176]+/
+  ENCODED_TEXT = /[\041-\076\100-\176]+/
+  ENCODED_WORD = /=\?(?<charset>#{TOKEN})\?(?<encoding>[QqBb])\?(?<encoded_text>#{ENCODED_TEXT})\?=/i
 
   class << self
     # encode text
@@ -182,14 +182,14 @@ def create_folder( dest, dest_folder )
   return if @seen_folder.key?( dest_folder )
 
   puts "Selecting folder '#{dest_folder}'..."
-  dest.status( dest_folder, [ "MESSAGES" ] )
+  dest.status( dest_folder, [ 'MESSAGES' ] )
   @seen_folder[ dest_folder ] = true
 rescue Net::IMAP::NoResponseError => e
   begin
     warn 'Folder not found; creating...'
     dest.create( dest_folder )
     dest.subscribe( dest_folder )
-    dest.status( dest_folder, [ "MESSAGES" ] )
+    dest.status( dest_folder, [ 'MESSAGES' ] )
     @seen_folder[ dest_folder ] = true
   rescue Net::IMAP::NoResponseError => ee
     warn ee.inspect
