@@ -3,9 +3,9 @@
 # = dmarc_imap.rb
 #
 # Author::    Dirk Meyer
-# Copyright:: Copyright (c) 2020 - 2024 Dirk Meyer
+# Copyright:: Copyright (c) 2020 - 2026 Dirk Meyer
 # License::   Distributes under the same terms as Ruby
-# SPDX-FileCopyrightText: 2020-2024 Dirk Meyer
+# SPDX-FileCopyrightText: 2020-2026 Dirk Meyer
 # SPDX-License-Identifier: Ruby
 #
 # Parse IMAP accounts for DMARC reports and save them to files
@@ -179,15 +179,18 @@ end
 
 # select and create a IMAP folder
 def create_folder( dest, dest_folder )
+  return if @seen_folder.key?( dest_folder )
+
   puts "Selecting folder '#{dest_folder}'..."
-  dest.select( dest_folder )
+  dest.status( dest_folder, [ "MESSAGES" ] )
+  @seen_folder[ dest_folder ] = true
 rescue Net::IMAP::NoResponseError => e
   begin
     warn 'Folder not found; creating...'
     dest.create( dest_folder )
     dest.subscribe( dest_folder )
-    # select may cause UUIDs to become invalid
-    # dest.select( dest_folder )
+    dest.status( dest_folder, [ "MESSAGES" ] )
+    @seen_folder[ dest_folder ] = true
   rescue Net::IMAP::NoResponseError => ee
     warn ee.inspect
     @cancel = true
@@ -388,6 +391,7 @@ end
 File.write( LOCKFILENAME, Time.now.to_s )
 
 # run on each given IMAP account
+@seen_folder = {}
 @cancel = false
 dir = 'config'
 Dir.foreach( dir ) do |file|
